@@ -38,11 +38,12 @@ Results are:
 | qwen3.8-flash-next:125b-mlx-no_think                                                             |          |   66.1 |        |     70 |    125 |    4 | 1024 | 69.85 | 73.33 | 69.7 | 62.96 | 13.7 |
 | nemotron-3-ultra-550b-a55b-no_think                                                              |          |   66.1 |        |      6 |  550.0 |   16 | 1000 | 72.52 | 88.42 | 49.42 | 60.05 | 6.22 |
 | gemma4:26b-a4b-it-mtp-q4_K_M-no_think                                                            |    18.90 |   65.6 |     73 |    347 |   25.2 |    4 |  256 | 64.79 | 86.16 | 60.73 | 64.89 | 3.12 |
+| flint-1.1:40b-a2b-q4_K_M-no_think                                                                |          |   64.0 |     74 |    213 |     40 |    4 |   32 | 72.39 | 64.51 | 74.81 | 49.9 | 16.24 |
+| qwen3.8-flash-next:125b-a6b-q4_K_M-no_think                                                      |          |   63.4 |        |     68 |  125.0 |    4 | 1000 | 71.68 | 67.02 | 70.63 | 49.49 | 13.73 |
 | qwen4-max-no_think                                                                               |          |   62.5 |        |        |        |    4 | 1000 | 62.77 | 69.44 | 62.14 | 61.42 | 36.75 |
 | gemma4:26b-a4b-it-q8_0-no_think                                                                  |          |   62.2 |     71 |    218 |   26.0 |    8 |  256 | 65.75 | 73.12 | 60.41 | 62.76 | 5.48 |
 | ling-3.2-flash-no_think                                                                          |          |   61.9 |        |        |        |    8 | 1024 | 66.26 | 65.09 | 65.57 | 56.43 | 26.64 |
 | frob/qwen3.8-flash-next:125b-a6b-ud-q2_K_XL-no_think                                             |          |   61.7 |     15 |     25 |    125 |    2 | 1024 | 58.32 | 77.02 | 68.2 | 53.08 | 15.61 |
-| flint-1.1:40b-a2b-q4_K_M-no_think                                                                |          |   61.4 |     71 |        |        |    4 |      | 72.39 | 64.51 | 74.81 |      |      |
 | muse-glimmer:30b-nvfp4-dflash-no_think                                                           |          |   60.5 |     13 |    269 |     30 |    4 |  128 | 50.31 | 71.97 | 70.15 | 69.59 | 18.91 |
 | gpt-5.6-terra-no_think                                                                           |          |   58.2 |        |        |        |   16 | 1050 | 54.22 | 68.29 | 56.9 | 64.97 | 28.76 |
 | hf.co/InternScience/Agents-A1-Q8_0-GGUF:Q8_0-no_think                                            |          |   58.2 |     72 |    151 |   35.0 |    8 |  256 | 59.61 | 68.52 | 76.03 | 35.04 | 3.02 |
@@ -56,6 +57,7 @@ Results are:
 | hf.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF:Q4_K_M-no_think                                |     9.00 |   52.8 |    165 |    587 |   12.0 |    4 |  128 | 52.34 | 66.18 | 67.3 | 28.69 | 6.88 |
 | qwen3.6:27b-mtp-q8_0-no_think                                                                    |          |   52.7 |      7 |    177 |     27 |    8 |  256 | 58.75 | 57.28 | 53.9 | 47.48 | 10.99 |
 | gemma4:12b-it-q8_0-no_think                                                                      |          |   52.2 |     19 |    396 |   12.0 |    8 |  128 | 57.03 | 62.68 | 51.61 | 45.97 | 0.66 |
+| hf.co/openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M-no_think                                            |          |   51.9 |    103 |    461 |   15.0 |    4 |      | 61.32 | 59.01 | 46.25 | 47.86 | 1.66 |
 | frob/qwen3.5-instruct:122b                                                                       |          |   51.1 |        |     56 |  122.0 |    4 |  256 | 47.61 | 72.34 | 49.93 | 40.42 | 8.97 |
 | hf.co/SC117/Agents-A1-MTP-APEX-GGUF:latest-no_think                                              |          |   50.9 |     63 |    194 |     35 |    4 |  256 | 64.73 | 52.73 | 57.04 | 27.87 | 2.68 |
 | hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q4_K_M-no_think                                         |          |   50.8 |     87 |    193 |   35.0 |    4 |  256 | 54.79 | 53.69 | 56.36 | 48.53 | 6.64 |
@@ -72,8 +74,8 @@ Results are:
 | qwen3.6:27b-q8_0-no_think                                                                        |          |   47.5 |      6 |    160 |   27.0 |    8 |  256 | 52.3 | 55.94 | 45.14 | 40.3 | 10.81 |
 | qwen3.6:35b-a3b-q8_0-no_think                                                                    |          |   47.1 |     56 |    122 |   35.0 |    8 |  256 | 44.64 | 61.19 | 49.94 | 40.93 | 6.93 |
 | qwen3.6:35b-a3b-q4_K_M-no_think                                                                  |          |   46.8 |     64 |    178 |   35.0 |    4 |  256 | 50.6 | 46.1 | 57.61 | 43.65 |  3.8 |
+| hf.co/RadixArk/DaisyRose-27B-GGUF:Q4_K_M-no_think                                                |          |   45.8 |      7 |    226 |   27.0 |    4 |  256 | 54.78 | 54.09 |      |      |      |
 | hf.co/mradermacher/Surogate3.7-35B-A3B-GGUF:Q4_K_M-no_think                                      |          |   45.6 |     76 |    174 |   35.0 |    4 |  256 | 46.74 | 50.71 | 58.37 | 35.81 | 1.47 |
-| hf.co/RadixArk/DaisyRose-27B-GGUF:Q4_K_M-no_think                                                |          |   45.6 |      7 |    225 |   27.0 |    4 |      | 54.78 | 54.09 |      |      |      |
 | hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q8_K_XL-no_think                                               |          |   45.5 |      6 |    153 |   27.0 |    8 |  256 | 47.48 | 59.42 | 44.39 | 32.49 | 8.99 |
 | hf.co/LiquidAI/LFM2.5-24B-A2B-GGUF:Q4_K_M-no_think                                               |          |   44.9 |    121 |    249 |   24.0 |    4 |  128 | 53.96 | 54.31 | 43.6 | 24.95 | 5.57 |
 | frob/qwen3.5-instruct:27b                                                                        |          |   44.7 |      7 |    221 |   27.0 |    4 |  256 | 48.5 | 64.09 | 38.95 | 26.39 | 1.74 |
@@ -83,7 +85,7 @@ Results are:
 | qwen3.8:27b-q4_K_M-no_think                                                                      |          |   43.6 |      8 |    215 |   27.0 |    4 |  256 | 44.74 | 52.45 | 49.51 | 31.34 | 9.26 |
 | qwen3.8:27b-mxfp8-no_think                                                                       |          |   43.3 |      8 |    214 |   27.0 |    4 |  256 | 49.6 | 49.4 | 38.83 | 41.15 | 4.49 |
 | qwen3.8:27b-mtp-q8_0-no_think                                                                    |          |   41.9 |     11 |    141 |   27.0 |    8 |  256 | 46.53 | 40.86 | 50.48 | 37.13 | 6.22 |
-| frob/ternary-bonsai-2.5:27b-q2_0-no_think                                                        |          |   41.3 |      8 |     76 |     27 |    2 |      | 40.06 | 52.19 | 50.42 | 28.1 | 2.43 |
+| frob/ternary-bonsai-2.5:27b-q2_0-no_think                                                        |          |   41.3 |      8 |     76 |     27 |    2 |  256 | 40.06 | 52.19 | 50.42 | 28.1 | 2.43 |
 | hf.co/InternScience/Sage-A1.5-Q4_K_M-GGUF:Q4_K_M-no_think                                        |          |   38.8 |     65 |    148 |   35.0 |    4 |      | 45.48 | 42.93 | 35.7 | 33.9 | 7.66 |
 | qwen3:235b-a22b-instruct-2507-q4_K_M                                                             |          |   38.1 |        |     22 |  235.1 |    4 |  256 | 43.09 |      | 41.18 | 28.46 | 7.91 |
 | qwen3.8:27b-mlx-no_think                                                                         |          |   37.8 |     11 |    187 |   27.0 |    4 |  256 | 42.82 | 41.52 | 42.79 | 26.03 |  6.7 |
@@ -98,14 +100,14 @@ Results are:
 | hy4-flash-no_think                                                                               |          |   27.6 |        |        |        |    8 | 1024 | 28.06 | 34.84 | 26.04 | 22.01 | 12.22 |
 | gemma4:e4b-it-qat-no_think                                                                       |     3.00 |   26.6 |     41 |    886 |    4.0 |    4 |   32 | 27.17 | 28.86 | 29.68 | 29.28 |  0.0 |
 | gemma4:e4b-it-q4_K_M-no_think                                                                    |          |   26.6 |     23 |    443 |    8.0 |    4 |  256 | 27.66 | 27.09 | 35.91 | 22.2 | 0.01 |
-| frob/deepseek-v4-flash-0731:284b-a13b-ud-iq2_m-no_think                                          |          |   26.0 |        |      5 |    284 |    2 |      | 31.34 |      |      |      |      |
+| frob/deepseek-v4-flash-0731:284b-a13b-ud-iq2_m-no_think                                          |          |   26.1 |        |      5 |    284 |    2 |      | 31.34 |      |      |      |      |
 | hf.co/InternScience/Agents-A1-4B-Q8_0-GGUF:Q8_0-no_think                                         |          |   24.4 |     41 |    556 |      4 |    8 |  256 | 36.22 | 23.2 | 26.96 | 5.98 | 0.01 |
 | hf.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF:Q4_K_M-no_think                                       |     1.30 |   24.1 |    139 |   1861 |   1.73 |    4 |  128 | 34.24 | 29.15 | 20.04 | 7.11 |  0.0 |
 | frob/qwen3.5-instruct:9b                                                                         |          |   23.9 |     22 |    353 |      9 |    4 |  256 | 32.51 | 28.72 | 17.72 | 13.29 | 0.73 |
 | qwen3-vl:32b-instruct-q4_K_M                                                                     |          |   22.7 |      2 |     91 |   33.4 |    4 |  256 | 27.78 |      | 21.15 | 13.91 | 2.68 |
 | ornith-1.5:122b-q4_K_M-no_think                                                                  |          |   22.6 |        |     25 |    122 |    4 |      | 28.22 | 22.31 | 20.18 | 23.16 |  2.2 |
 | hf.co/unsloth/Qwen3.5-9B-MTP-GGUF:UD-Q4_K_XL-no_think                                            |          |   22.6 |     20 |    335 |    9.0 |    4 |  256 | 26.67 |      | 28.27 | 8.34 | 0.21 |
-| hf.co/mradermacher/Ling-mini-2.0-i1-GGUF:Q4_K_M                                                  |          |   22.5 |     98 |    188 |     16 |    4 |  128 | 29.58 |      | 20.74 | 6.35 |  0.3 |
+| hf.co/mradermacher/Ling-mini-2.0-i1-GGUF:Q4_K_M                                                  |          |   22.5 |     99 |    188 |     16 |    4 |  128 | 29.58 |      | 20.74 | 6.35 |  0.3 |
 | qwen3.5:9b-q4_K_M-no_think                                                                       |          |   22.3 |     20 |    331 |    9.0 |    4 |  256 | 24.91 | 26.46 | 25.16 | 14.15 | 0.56 |
 | hf.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF:Q4_K_M-no_think                                    |          |   22.3 |      3 |     90 |     33 |    4 |      | 27.73 | 23.68 | 20.51 | 19.53 | 0.46 |
 | hf.co/mradermacher/Ling-mini-2.0-GGUF:Q4_K_M                                                     |          |   22.1 |     95 |    184 |     16 |    4 |  128 | 26.89 |      | 19.74 | 15.66 | 1.63 |
@@ -118,13 +120,15 @@ Results are:
 | hf.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF:Q6_K-no_think                                         |          |   20.7 |    117 |    610 |    1.7 |    6 |  256 | 28.92 | 21.32 | 19.66 | 11.13 |  0.0 |
 | nemotron-3.5-lightning-no_think                                                                  |          |   20.1 |        |     34 |     30 |   16 | 1024 | 23.62 |      | 21.6 | 13.53 | 0.12 |
 | nemotron-3.5-bolt:e4b-q4_K_M-no_think                                                            |          |   19.1 |     20 |    638 |    4.0 |    4 |   32 | 16.18 | 26.84 | 20.78 | 18.29 | 0.01 |
-| gemma4:e4b-nvfp4-no_think                                                                        |          |   18.6 |     24 |    619 |    4.0 |    4 |   32 | 20.29 | 21.8 | 18.6 | 17.01 | 0.01 |
 | ornith-1.5:35b-no_think                                                                          |          |   18.6 |     25 |     71 |     35 |    4 |  256 | 22.51 |      | 19.26 | 9.76 | 1.08 |
-| lfm3:1.7b-q4_K_M-no_think                                                                        |     1.30 |   18.5 |     86 |   1424 |   1.73 |    4 |  128 | 32.01 | 14.24 | 15.51 | 6.82 |  0.0 |
+| gemma4:e4b-nvfp4-no_think                                                                        |          |   18.6 |     24 |    619 |    4.0 |    4 |   32 | 20.29 | 21.8 | 18.6 | 17.01 | 0.01 |
+| lfm3:1.7b-q4_K_M-no_think                                                                        |     1.30 |   18.5 |    100 |   1424 |   1.73 |    4 |  128 | 32.01 | 14.24 | 15.51 | 6.82 |  0.0 |
+| qwen4:35b-a3b-nvfp4-no_think                                                                     |          |   18.4 |     12 |        |        |      |      | 22.68 | 20.54 | 15.96 | 14.13 | 3.97 |
 | hf.co/unsloth/Qwen3.5-4B-MTP-GGUF:UD-Q8_K_XL-no_think                                            |          |   18.0 |     26 |    410 |    4.0 |    8 |   32 | 25.91 | 12.9 | 20.62 | 13.74 | 0.24 |
 | qwen3-vl:30b-a3b-instruct-q8_0                                                                   |          |   17.8 |     16 |     52 |   31.1 |    8 |  256 | 18.64 |      | 20.51 | 18.53 | 2.67 |
 | qwen3-vl:30b-a3b-instruct-q4_K_M                                                                 |          |   17.7 |     19 |     76 |   31.1 |    4 |  128 | 18.95 |      | 21.38 | 16.01 | 1.28 |
-| hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF:Q4_K_M-no_think                               |          |   17.5 |     14 |        |        |    4 |      | 18.59 | 19.01 | 22.85 | 11.91 |      |
+| hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-GGUF:Q4_K_M-no_think                               |          |   17.5 |     14 |    259 |    9.0 |    4 |  256 | 18.59 | 19.01 | 22.85 | 11.91 |      |
+| qwen4:35b-a3b-bf16-no_think                                                                      |          |   17.0 |     12 |     24 |   35.0 |   16 | 1024 | 13.92 | 19.44 | 23.24 | 17.18 | 4.18 |
 | qwen3:30b-a3b-instruct-2507-q4_K_M                                                               |          |   17.0 |     18 |     74 |   30.5 |    4 |  256 | 16.93 |      | 23.76 | 16.1 | 1.17 |
 | hf.co/mradermacher/SERA-32B-GGUF:Q4_K_M                                                          |          |   17.0 |      1 |     71 |   32.0 |    4 |   32 | 18.68 |      | 21.48 | 11.48 | 0.81 |
 | hf.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF:Q4_K_M                                         |          |   16.8 |     38 |        |        |    4 |      | 25.23 | 15.82 | 14.11 | 9.31 | 0.97 |
@@ -135,12 +139,13 @@ Results are:
 | hf.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF:Q8_0                                           |          |   15.8 |     32 |        |        |      |      | 20.33 | 16.72 | 16.05 | 9.71 | 0.66 |
 | hf.co/mradermacher/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated-GGUF:Q4_K_M                   |          |   15.7 |        |     68 |   30.5 |    4 |  160 | 17.56 |      | 18.06 | 10.43 | 3.65 |
 | granite4.2:8b-q4_K_M-no_think                                                                    |          |   15.3 |     11 |    256 |      8 |    4 |  128 | 22.63 | 20.04 | 8.35 | 5.83 |  0.0 |
+| qwen4:35b-a3b-q4_K_M-no_think                                                                    |          |   15.1 |     11 |     58 |   35.0 |    4 | 1024 | 15.52 | 15.26 | 20.2 | 12.84 | 1.51 |
 | gemma4:e2b-it-q4_K_M-no_think                                                                    |          |   15.0 |        |   1002 |    2.0 |    4 |    8 | 16.47 | 19.74 | 13.17 | 12.28 |  0.0 |
 | qwen3:30b-a3b-q4_K_M-no_think                                                                    |          |   14.2 |     17 |     62 |   30.5 |    4 |   40 | 14.5 | 17.27 | 15.85 | 10.06 | 3.34 |
 | hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-1M-GGUF:Q4_K_M                                        |          |   13.9 |        |     61 |   30.5 |    4 |  256 | 14.02 |      | 17.25 | 12.92 |  5.9 |
 | granite4.2:30b-q4_K_M-no_think                                                                   |          |   13.8 |      2 |     61 |     30 |    4 |  128 | 22.83 | 12.84 | 10.55 |  4.5 | 0.31 |
 | qwen2.5vl:32b-q4_K_M                                                                             |          |   13.4 |        |     53 |   33.5 |    4 |  128 | 15.56 |      | 11.71 | 13.44 | 0.73 |
-| hf.co/mradermacher/LFM3-1.7B-Uncensored-GGUF:Q4_K_M-no_think                                     |          |   13.2 |     63 |        |        |    4 |      | 18.02 | 11.2 |      |      |      |
+| hf.co/mradermacher/LFM3-1.7B-Uncensored-GGUF:Q4_K_M-no_think                                     |     1.27 |   13.3 |     63 |   1042 |    1.7 |    4 |  256 | 18.02 | 11.2 |      |      |      |
 | olmo-3.1:32b-instruct-q4_K_M                                                                     |          |   12.4 |        |     51 |   32.2 |    4 |  128 | 17.37 |      | 6.19 | 6.68 | 0.11 |
 | devstral-2:123b-instruct-2512-q4_K_M                                                             |          |   12.4 |        |     13 |  125.0 |    4 |  256 | 13.9 |      | 13.36 | 9.61 | 3.21 |
 | defyma85/bonsai-27b-q1_0:latest-no_think                                                         |          |   12.3 |        |     23 |     27 |    1 |  256 | 17.37 |      |  7.1 | 4.56 |  0.0 |
@@ -151,13 +156,13 @@ Results are:
 | laguna-xs-2.1:Q4_K_M-no_think                                                                    |          |   10.2 |        |     41 |     33 |    4 |  256 | 11.8 |      | 11.81 | 5.74 | 0.58 |
 | qwen2.5-coder:32b-instruct-q4_K_M                                                                |          |   9.95 |        |     40 |   32.8 |    4 |   32 | 11.6 |      | 11.5 | 4.69 | 2.23 |
 | hf.co/janhq/Jan-v3-4B-base-instruct-gguf:Q4_K_M-no_think                                         |          |   9.86 |        |        |        |    4 |      | 11.69 | 9.36 | 13.48 | 5.66 | 0.28 |
-| hf.co/janhq/Jan-v3-4B-base-instruct-gguf:Q4_K_M                                                  |          |   9.84 |     15 |    328 |      4 |    4 |  256 | 13.51 |      | 5.06 | 6.05 | 0.28 |
+| hf.co/janhq/Jan-v3-4B-base-instruct-gguf:Q4_K_M                                                  |          |   9.85 |     15 |    328 |      4 |    4 |  256 | 13.51 |      | 5.06 | 6.05 | 0.28 |
 | hf.co/rapatsky/Hy-Memory-30B-A3B-GGUF:Q4_K_M                                                     |          |   9.73 |        |     43 |   30.0 |    4 |    8 | 12.87 | 11.11 | 8.44 | 5.47 | 0.85 |
 | hf.co/bartowski/internlm_JanusCoder-14B-GGUF:Q4_K_M                                              |          |   9.64 |        |     87 |   14.8 |    4 |   40 | 11.89 |      | 6.45 | 9.47 | 0.58 |
 | gemma4:e2b-it-qat-no_think                                                                       |          |   9.56 |     24 |    275 |   4.63 |    4 |    8 | 11.51 | 9.77 | 10.4 | 7.75 | 0.07 |
 | hf.co/bartowski/Athene-V2-Agent-GGUF:Q4_K_M                                                      |          |   9.44 |        |     17 |   72.7 |    4 |  128 | 11.13 |      | 10.62 | 5.03 | 0.68 |
 | hf.co/DavidAU/LFM2.5-2.6B-Qwen3.8-Turbo-Brilliance-Power-X12-NEO-MAX-GGUF:Q8_0-no_think          |          |   9.36 |     33 |    327 |    2.6 |    8 |  128 | 15.44 | 5.68 | 11.99 | 2.26 | 0.01 |
-| qwen2.5vl:72b-q4_K_M                                                                             |          |   9.33 |        |     17 |   73.4 |    4 |  128 | 10.11 |      | 10.98 | 7.64 | 1.92 |
+| qwen2.5vl:72b-q4_K_M                                                                             |          |   9.34 |        |     17 |   73.4 |    4 |  128 | 10.11 |      | 10.98 | 7.64 | 1.92 |
 | ministral-3:14b-instruct-2512-q4_K_M                                                             |          |   9.29 |        |     89 |   13.9 |    4 |  256 | 11.11 |      | 8.43 | 7.35 | 0.53 |
 | laguna-s-2.1:q4_K_M-no_think                                                                     |          |   9.26 |        |     10 |    118 |    4 | 1024 | 9.52 |      | 13.02 | 6.98 | 1.22 |
 | frob/qwen3.5-instruct:4b                                                                         |          |   9.17 |     16 |    306 |      4 |    4 |  256 | 11.23 | 10.62 | 6.84 | 9.14 | 0.18 |
@@ -176,7 +181,7 @@ Results are:
 | qwen2.5:32b-instruct-q4_K_M                                                                      |          |   7.75 |        |     32 |   32.8 |    4 |   32 | 9.74 |      | 6.08 |  5.6 | 0.27 |
 | qwen3-vl:8b-instruct-q4_K_M                                                                      |          |   7.64 |        |    116 |    8.8 |    4 |  256 | 8.39 |      | 7.02 | 9.34 | 0.29 |
 | qwen3:14b-q4_K_M-no_think                                                                        |          |   7.60 |      3 |     68 |   14.8 |    4 |   40 | 8.19 | 8.33 | 10.15 | 4.16 | 1.01 |
-| hf.co/ProCreations/grug-27b-mtp-gguf:Q4_K_M-no_think                                             |          |   7.44 |        |     37 |   27.0 |    4 | 1000 | 8.91 |      | 7.16 | 5.39 |  0.2 |
+| hf.co/ProCreations/grug-27b-mtp-gguf:Q4_K_M-no_think                                             |          |   7.45 |        |     37 |   27.0 |    4 | 1000 | 8.91 |      | 7.16 | 5.39 |  0.2 |
 | qwen3-vl-8b-instruct-mlx                                                                         |          |   7.35 |        |    111 |    8.8 |    4 |  256 | 8.23 |      | 9.48 | 4.07 | 0.54 |
 | ornith:9b-q4_K_M-no_think                                                                        |          |   7.28 |        |    108 |      9 |    4 |      | 9.07 |      | 7.48 | 3.08 |  0.0 |
 | gemma4:e2b-nvfp4-no_think                                                                        |          |   7.24 |        |    483 |    2.0 |    4 |    8 | 8.26 | 11.74 |  5.5 | 1.95 |  0.0 |
@@ -189,7 +194,7 @@ Results are:
 | hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M                                            |          |   6.54 |        |     78 |   11.2 |    4 |  128 | 8.57 |      | 4.95 |  3.5 | 0.05 |
 | hf.co/mradermacher/Qwen2.5-VL-32B-Instruct-abliterated-GGUF:Q4_K_M                               |          |   6.51 |        |     26 |   32.8 |    4 |   32 |  7.6 |      | 6.33 | 5.52 | 0.04 |
 | hf.co/owao/Nanbeige4.2-3B-GGUF:Q8_0-no_think                                                     |          |   6.35 |      4 |    192 |      3 |    8 |      | 8.53 | 8.65 | 4.54 | 2.16 |  0.0 |
-| hf.co/bartowski/ibm-granite_granite-4.1-8b-GGUF:q4_K_M                                           |          |   6.31 |        |    105 |    8.0 |    4 |  128 | 9.02 |      | 1.97 | 4.25 | 0.12 |
+| hf.co/bartowski/ibm-granite_granite-4.1-8b-GGUF:q4_K_M                                           |          |   6.32 |        |    105 |    8.0 |    4 |  128 | 9.02 |      | 1.97 | 4.25 | 0.12 |
 | hf.co/LGAI-EXAONE/EXAONE-4.0-32B-GGUF:Q4_K_M                                                     |          |   6.16 |        |     26 |   32.0 |    4 |      | 8.54 |      | 4.39 | 1.57 |  0.2 |
 | qwen2.5-coder:14b-instruct-q4_K_M                                                                |          |   6.06 |        |     55 |   14.8 |    4 |  128 | 6.35 |      | 8.46 | 4.08 | 0.86 |
 | ling-3.0-tiny-no_think                                                                           |          |   5.82 |        |     37 |    7.9 |   16 |  256 |  5.6 |      | 9.32 | 4.14 | 1.24 |
@@ -197,7 +202,7 @@ Results are:
 | yi-coder:9b-chat-q4_K_M                                                                          |          |   5.56 |        |     84 |    8.8 |    4 |  128 |  7.2 |      | 5.39 | 1.51 | 0.22 |
 | llama3.2-vision:90b-instruct-q4_K_M                                                              |          |   5.54 |        |      8 |   87.7 |    4 |  128 | 6.71 |      | 4.34 | 4.43 | 1.61 |
 | qwen3:8b-q4_K_M-no_think                                                                         |          |   5.51 |      4 |     90 |    8.2 |    4 |  128 | 5.34 | 5.11 | 8.65 |  4.2 | 1.09 |
-| rnj-1:8b-instruct-q4_K_M                                                                         |          |   5.49 |        |     88 |    8.3 |    4 |  256 | 6.87 |      | 4.87 | 2.94 | 0.86 |
+| rnj-1:8b-instruct-q4_K_M                                                                         |          |   5.50 |        |     88 |    8.3 |    4 |  256 | 6.87 |      | 4.87 | 2.94 | 0.86 |
 | hf.co/mradermacher/AesCoder-4B-GGUF:Q4_K_M                                                       |          |   5.30 |        |    160 |   4.41 |    4 |      | 6.93 |      | 3.39 | 3.79 |  0.2 |
 | qwen3-vl-4b-instruct-mlx                                                                         |          |   5.28 |        |     88 |    8.0 |    4 |  256 | 7.64 |      | 1.83 | 2.71 | 0.39 |
 | ministral-3:8b-instruct-2512-q4_K_M                                                              |          |   5.23 |        |     78 |    8.9 |    4 |  256 | 5.67 |      | 6.97 | 3.43 |  0.3 |
@@ -207,14 +212,14 @@ Results are:
 | llama3.3:70b-instruct-q4_K_M                                                                     |          |   4.92 |      0 |      9 |   70.6 |    4 |  128 | 5.26 |      | 5.04 | 5.19 | 1.52 |
 | hf.co/mradermacher/Josiefied-Qwen3-4B-Instruct-2507-abliterated-v1-GGUF:Q4_K_M                   |          |   4.85 |        |    161 |   4.02 |    4 |      | 5.97 |      | 4.24 | 3.42 |  0.1 |
 | hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ1_M-no_think                                                 |          |   4.79 |      1 |      9 |   27.0 |    1 | 1000 | 6.61 |      | 2.96 | 2.08 | 0.09 |
-| hf.co/tiiuae/Falcon-H1-7B-Instruct-GGUF:Q4_K_M                                                   |          |   4.73 |        |     83 |   7.59 |    4 |      | 6.23 |      | 3.45 | 2.55 | 0.19 |
-| hf.co/bartowski/google_medgemma-27b-it-GGUF:Q4_K_M                                               |          |   4.72 |        |     23 |   27.0 |    4 |    8 | 6.03 |      | 4.08 | 2.46 | 0.11 |
+| hf.co/tiiuae/Falcon-H1-7B-Instruct-GGUF:Q4_K_M                                                   |          |   4.74 |        |     83 |   7.59 |    4 |      | 6.23 |      | 3.45 | 2.55 | 0.19 |
+| hf.co/bartowski/google_medgemma-27b-it-GGUF:Q4_K_M                                               |          |   4.73 |        |     23 |   27.0 |    4 |    8 | 6.03 |      | 4.08 | 2.46 | 0.11 |
 | gemma3:27b                                                                                       |          |   4.67 |      1 |     23 |   27.4 |    4 |  128 | 6.11 | 3.99 | 4.74 | 4.54 | 0.27 |
-| hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M-no_think                                               |          |   4.59 |      5 |     68 |    9.0 |    4 |      |  6.1 | 4.45 | 5.19 |  2.4 | 0.12 |
+| hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M-no_think                                               |          |   4.59 |      5 |     68 |    9.0 |    4 |   32 |  6.1 | 4.45 | 5.19 |  2.4 | 0.12 |
 | hf.co/openbmb/MiniCPM5-2B-GGUF:Q4_K_M-no_think                                                   |          |   4.53 |     12 |    302 |    2.0 |    4 |      | 10.25 | 2.49 | 1.44 | 1.18 |  0.0 |
 | hf.co/mradermacher/Ling-lite-1.5-GGUF:Q4_K_M                                                     |          |   4.51 |        |     36 |   16.8 |    4 |      | 4.99 |      | 5.13 | 3.71 | 0.44 |
 | hf.co/bartowski/Spark-X2.6-1.7B-GGUF:Q4_K_M-no_think                                             |          |   4.49 |     14 |    352 |    1.7 |    4 |      | 9.71 |  4.1 | 0.68 | 0.19 |  0.0 |
-| hf.co/mradermacher/medgemma-27b-text-it-GGUF:Q4_K_M                                              |          |   4.26 |        |     21 |   27.0 |    4 |      | 4.96 |      | 4.12 | 3.67 | 0.18 |
+| hf.co/mradermacher/medgemma-27b-text-it-GGUF:Q4_K_M                                              |          |   4.27 |        |     21 |   27.0 |    4 |      | 4.96 |      | 4.12 | 3.67 | 0.18 |
 | mimo-v2.6:9b-q4_K_M-no_think                                                                     |          |   4.19 |      4 |     62 |      9 |    4 |      | 4.97 | 2.44 | 5.22 | 6.31 |  0.0 |
 | hf.co/mistralai/Devstral-Small-2507_gguf:Q4_K_M                                                  |          |   4.19 |        |     24 |   23.6 |    4 |  128 | 5.32 |      | 3.03 | 2.99 | 0.46 |
 | lfm2:24b-q4_K_M                                                                                  |          |   4.14 |        |     23 |   24.0 |    4 |  128 | 5.39 |      | 3.56 | 1.73 | 0.01 |
@@ -234,11 +239,12 @@ Results are:
 | hf.co/bartowski/ai9stars_G9v3-3B-GGUF:Q4_K_M-no_think                                            |          |   3.20 |      7 |    142 |      3 |    4 |      |  5.4 | 3.17 | 2.71 | 0.11 |  0.0 |
 | hf.co/mradermacher/Josiefied-Qwen3-4B-Instruct-2507-gabliterated-v1-GGUF:Q4_K_M                  |          |   3.20 |        |    106 |   4.02 |    4 |      | 3.94 |      |  3.1 | 1.78 | 0.09 |
 | hf.co/bartowski/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF:Q4_K_M             |          |   3.16 |        |     18 |   24.0 |    4 |   32 | 4.29 |      | 1.68 | 1.91 | 0.36 |
-| magistral:24b-small-2506-q4_K_M                                                                  |          |   3.00 |        |     17 |     24 |    4 |   32 | 4.38 |      | 1.51 | 0.59 | 0.42 |
+| magistral:24b-small-2506-q4_K_M                                                                  |          |   3.01 |        |     17 |     24 |    4 |   32 | 4.38 |      | 1.51 | 0.59 | 0.42 |
 | qwen2.5-coder:7b-instruct-q4_K_M                                                                 |          |   3.00 |        |     53 |    7.6 |    4 |   32 | 3.69 |      | 2.84 | 1.81 | 0.04 |
 | gemma3:12b                                                                                       |          |   2.97 |      1 |     32 |   12.2 |    4 |  128 | 3.21 | 3.04 | 2.79 | 3.92 | 0.13 |
 | hf.co/LGAI-EXAONE/EXAONE-3.5-32B-Instruct-GGUF:Q4_K_M                                            |          |   2.88 |        |     12 |   32.0 |    4 |  256 | 3.08 |      |  4.3 | 1.46 | 0.05 |
 | hf.co/mradermacher/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF:Q4_K_M                             |          |   2.85 |        |     50 |   7.62 |    4 |  128 | 3.33 |      | 3.58 |  1.1 | 0.14 |
+| hf.co/Nanbeige/Nanbeige4.3-3B-GGUF:Q4_K_M-no_think                                               |          |   2.83 |      2 |    126 |      3 |    4 |      | 5.13 | 2.02 |  1.8 | 1.55 |      |
 | hf.co/bartowski/ibm-granite_granite-4.1-3b-GGUF:q4_K_M                                           |          |   2.69 |        |     87 |    4.1 |    4 |  128 | 3.38 |      | 2.44 | 1.44 | 0.09 |
 | hf.co/tiiuae/Falcon-H1-3B-Instruct-GGUF:Q4_K_M                                                   |          |   2.60 |        |    110 |   3.15 |    4 |      | 3.56 |      | 1.48 | 1.45 | 0.06 |
 | qwen2.5:7b-instruct-q4_K_M                                                                       |          |   2.58 |        |     45 |    7.6 |    4 |  128 | 2.97 |      | 3.12 | 1.42 | 0.15 |
@@ -279,11 +285,11 @@ Results are:
 | hf.co/mradermacher/Qwen2.5-7B-Instruct-abliterated-v3-GGUF:Q4_K_M                                |          |   1.24 |        |     22 |   7.62 |    4 |  128 | 1.22 |      | 2.14 | 0.61 | 0.06 |
 | hf.co/mradermacher/Qwen2.5-3B-Instruct-abliterated-GGUF:Q4_K_M                                   |          |   1.21 |        |     48 |    3.4 |    4 |   64 | 1.73 |      | 0.77 | 0.25 |  0.0 |
 | hf.co/mradermacher/olmOCR-7B-0825-GGUF:Q4_K_M                                                    |          |   1.15 |        |     20 |   7.62 |    4 |  128 | 1.72 |      | 0.36 | 0.41 | 0.02 |
-| lfm3-vl:2b-qad-q4_0-no_think                                                                     |          |   1.12 |      6 |     87 |   1.73 |    4 |  128 |  2.7 | 0.76 |  0.1 | 0.01 |  0.0 |
 | hf.co/SicariusSicariiStuff/Assistant_Pepe_8B_GGUF:Q4_K_M                                         |          |   1.12 |        |     19 |    8.0 |    4 |      | 1.65 |      | 0.58 | 0.22 | 0.01 |
+| lfm3-vl:2b-qad-q4_0-no_think                                                                     |          |   1.12 |      6 |     87 |   1.73 |    4 |  128 |  2.7 | 0.76 |  0.1 | 0.01 |  0.0 |
 | hf.co/mradermacher/AI21-Jamba-Mini-1.5-GGUF:Q4_K_M                                               |          |   1.11 |        |      3 |     52 |    4 |  256 | 1.36 |      |  1.2 | 0.44 | 0.01 |
 | gemma3n:e4b                                                                                      |          |   1.09 |        |     21 |    6.9 |    4 |   32 | 1.32 |      | 0.92 | 0.92 |  0.0 |
-| qwen3.5:2b-mtp-q4_K_M-no_think                                                                   |          |   1.07 |      4 |        |        |    4 |      | 1.11 | 1.26 | 1.79 | 0.04 |  0.0 |
+| qwen3.5:2b-mtp-q4_K_M-no_think                                                                   |          |   1.07 |      4 |      4 |   35.0 |    4 |  256 | 1.11 | 1.26 | 1.79 | 0.04 |  0.0 |
 | qwen2.5-coder:1.5b-instruct-q4_K_M                                                               |          |   1.07 |        |     95 |    1.5 |    4 |   32 | 1.46 |      | 0.85 | 0.25 |  0.0 |
 | hf.co/mradermacher/wraith-8b-GGUF:Q4_K_M                                                         |          |   1.06 |        |     18 |   8.03 |    4 |      | 1.35 |      | 0.91 |  0.6 |  0.0 |
 | hf.co/bartowski/allenai_olmOCR-2-7B-1025-GGUF:Q4_K_M                                             |          |   1.06 |        |     19 |   7.62 |    4 |    2 | 1.44 |      | 0.75 |  0.3 | 0.21 |
@@ -348,7 +354,7 @@ Results are:
 | llama3.2:1b                                                                                      |          |   0.09 |      1 |      7 |    1.2 |    8 |  128 | 0.22 | 0.03 | 0.03 |  0.0 |  0.0 |
 | hf.co/mradermacher/EuroLLM-1.7B-Instruct-GGUF:Q4_K_M                                             |          |   0.08 |        |      7 |   1.66 |    4 |  128 | 0.09 |      | 0.09 | 0.09 |  0.0 |
 | hf.co/LiquidAI/LFM2-350M-GGUF:Q4_K_M                                                             |     0.27 |   0.08 |      2 |     31 |  0.354 |    4 |   32 | 0.12 |      |  0.0 | 0.09 |  0.0 |
-| qwen3.5:0.8b-mtp-q8_0-no_think                                                                   |          |   0.08 |      0 |        |        |      |      | 0.14 |  0.1 | 0.02 |  0.0 |  0.0 |
+| qwen3.5:0.8b-mtp-q8_0-no_think                                                                   |          |   0.08 |      0 |      1 |    8.0 |    8 |   40 | 0.14 |  0.1 | 0.02 |  0.0 |  0.0 |
 | gemma3:1b                                                                                        |          |   0.08 |      0 |     10 |    1.0 |    4 |   32 | 0.08 | 0.16 | 0.03 |  0.0 |  0.0 |
 | granite4:350m-h-q8_0                                                                             |          |   0.07 |        |     17 |   0.35 |    8 |  131 |  0.1 |      |  0.0 |  0.0 | 0.09 |
 | qwen2.5:0.5b-instruct-q4_K_M                                                                     |          |   0.06 |      1 |     16 |    0.5 |    4 |  128 | 0.06 | 0.07 |  0.1 |  0.0 |  0.0 |
@@ -368,36 +374,43 @@ Results are:
 | gpt-6.1-sol-think                                                                                |          |  168.4 |        |        |        |   16 | 1050 | 169.38 | 171.8 | 172.03 | 170.44 | 134.85 |
 | deepseek-v4-flash-0731-think                                                                     |      228 |  114.5 |        |     50 |    304 |    4 | 1024 | 121.26 | 115.86 | 121.45 | 112.66 | 58.45 |
 | ernie-5.5-flash-preview-think                                                                    |          |  103.7 |        |        |        |    4 | 1024 | 105.57 | 115.53 | 113.15 | 90.09 | 45.94 |
+| muse-ember-1.1-think                                                                             |          |  103.5 |        |        |        |      |      | 95.34 | 107.25 | 122.57 | 108.42 | 62.47 |
 | GLM-5.3-Flash-think                                                                              |          |  102.7 |        |        |        |   16 | 1024 | 105.8 | 109.32 | 114.52 | 110.15 | 10.31 |
 | muse-ember-think                                                                                 |          |   98.8 |        |        |        |    4 | 1024 | 94.75 | 112.5 | 106.17 | 114.95 | 9.48 |
+| qwen4:35b-a3b-bf16-think                                                                         |    70.00 |   84.2 |     61 |    120 |   35.0 |   16 | 1024 | 85.06 | 92.8 | 97.15 | 74.98 | 24.63 |
 | minimax-m3.1-flash-think                                                                         |          |   80.6 |        |        |        |    4 | 1024 | 87.29 | 104.47 | 78.12 | 43.69 | 33.46 |
-| frob/ling-3.0-flash:124b-a5b-q4_K_M-think                                                        |          |   79.6 |        |     32 |  124.0 |   16 |  256 | 87.1 |      | 83.59 | 84.02 | 1.51 |
+| frob/ling-3.0-flash:124b-a5b-q4_K_M-think                                                        |          |   79.7 |        |     32 |  124.0 |   16 |  256 | 87.1 |      | 83.59 | 84.02 | 1.51 |
 | hf.co/unsloth/flint-GGUF:UD-Q4_K_XL-think                                                        |    30.00 |   78.7 |     93 |    262 |     40 |    4 |  256 | 87.88 | 81.51 | 85.42 | 69.98 | 18.46 |
+| inkling-2-mini:26b-a5b-think                                                                     |    19.50 |   77.8 |     45 |    399 |   26.0 |    4 | 1024 | 81.38 | 90.99 | 80.42 | 75.96 |      |
 | qwen3.7-flash-think                                                                              |          |   74.6 |        |        |        |   16 | 1000 | 84.46 |      | 81.52 | 55.27 | 13.37 |
-| qwen3.6:27b-mtp-q8_0-think                                                                       |    29.70 |   73.4 |     10 |    247 |     27 |    8 |  256 | 80.43 |      | 78.23 | 65.65 | 20.29 |
-| flint:40b-a2b-qat-int4-think                                                                     |          |   71.5 |     96 |    238 |     40 |    4 |  256 | 84.72 | 78.78 | 81.04 |      |      |
-| openrouter/flint-v1.0-think                                                                      |          |   68.4 |        |        |        |      |      | 68.53 | 68.86 | 84.76 | 65.94 | 21.93 |
-| qwen3.6:35b-a3b-mtp-q8_0-think                                                                   |          |   65.8 |     55 |    171 |     35 |    8 |  256 | 73.1 |      | 76.02 | 51.37 | 7.09 |
-| gemma4:31b-it-qat-think                                                                          |    23.02 |   65.6 |     12 |    285 |   30.7 |    4 |  256 | 74.06 |      | 73.28 | 50.91 | 3.37 |
-| qwen3.8:27b-mtp-q4_K_M-think                                                                     |    20.25 |   65.5 |     15 |    323 |   27.0 |    4 |  256 | 79.01 |      |      |      |      |
+| qwen3.6:27b-mtp-q8_0-think                                                                       |          |   73.4 |     10 |    247 |     27 |    8 |  256 | 80.43 |      | 78.23 | 65.65 | 20.29 |
+| flint:40b-a2b-qat-int4-think                                                                     |          |   71.6 |     96 |    239 |     40 |    4 |  256 | 84.72 | 78.78 | 81.04 |      |      |
+| qwen4:35b-a3b-q4_K_M-think                                                                       |          |   71.4 |     52 |    272 |   35.0 |    4 | 1024 | 79.12 | 71.51 | 75.74 | 72.11 | 18.04 |
+| openrouter/flint-v1.0-think                                                                      |          |   68.4 |        |        |     40 |      |      | 68.53 | 68.86 | 84.76 | 65.94 | 21.93 |
+| qwen4:35b-a3b-nvfp4-think                                                                        |          |   67.4 |     45 |        |        |      |      | 77.44 | 86.57 |      |      |      |
+| qwen3.6:35b-a3b-mtp-q8_0-think                                                                   |          |   65.9 |     55 |    171 |     35 |    8 |  256 | 73.1 |      | 76.02 | 51.37 | 7.09 |
+| qwen3.8:27b-mtp-q4_K_M-think                                                                     |          |   65.7 |     15 |    324 |   27.0 |    4 |  256 | 79.01 |      |      |      |      |
+| gemma4:31b-it-qat-think                                                                          |          |   65.6 |     12 |    285 |   30.7 |    4 |  256 | 74.06 |      | 73.28 | 50.91 | 3.37 |
 | frob/qwen-agentworld:35b-a3b-ud-q8_K_XL-think                                                    |          |   64.2 |        |    167 |     35 |    8 |  256 | 68.1 |      | 68.67 | 65.4 | 20.17 |
 | gemma4:31b-it-q8_0-think                                                                         |          |   62.9 |        |    186 |   30.7 |    8 |  256 | 71.92 |      | 63.29 | 51.47 | 11.75 |
 | gemma4:31b-mxfp8-think                                                                           |          |   61.1 |        |    181 |   30.7 |    8 |  256 | 68.0 |      | 64.77 | 55.03 | 7.13 |
-| gemma4:31b-it-q4_K_M-think                                                                       |          |   60.0 |      6 |    260 |   30.7 |    4 |  256 | 64.0 |      | 65.1 | 62.3 | 10.79 |
+| gemma4:31b-it-q4_K_M-think                                                                       |          |   60.0 |      6 |    261 |   30.7 |    4 |  256 | 64.0 |      | 65.1 | 62.3 | 10.79 |
 | hf.co/mradermacher/Nex-N2.5-mini-GGUF:Q4_K_M-think                                               |          |   58.3 |     76 |    222 |   35.0 |    4 |  256 | 66.93 | 66.53 | 64.72 | 35.32 |  9.1 |
-| qwen3.5:27b-nvfp4-think                                                                          |    20.25 |   57.3 |        |    283 |   27.0 |    4 |  256 | 66.05 |      | 61.25 | 42.64 | 3.84 |
+| qwen3.5:27b-nvfp4-think                                                                          |          |   57.3 |     12 |    283 |   27.0 |    4 |  256 | 66.05 |      | 61.25 | 42.64 | 3.84 |
 | gemma4:31b-nvfp4-think                                                                           |          |   57.2 |        |    248 |   30.7 |    4 |  256 | 62.19 |      | 65.01 | 51.65 | 6.81 |
 | hf.co/InternScience/Agents-A1-Q8_0-GGUF:Q8_0-think                                               |          |   57.0 |     70 |    148 |   35.0 |    8 |  256 | 67.1 |      | 55.83 | 44.84 | 1.62 |
 | gemma4:26b-a4b-it-qat-think                                                                      |    18.90 |   56.9 |     93 |    301 |   25.2 |    4 |  256 | 61.24 |      | 65.28 | 56.07 | 0.58 |
 | gemma4:26b-a4b-it-q8_0-think                                                                     |          |   56.8 |     65 |    205 |   25.2 |    8 |  256 | 62.19 |      | 56.38 | 62.99 |  4.3 |
 | hf.co/s-batman/Agents-A1-NVFP4-MTP-GGUF:latest-think                                             |          |   56.0 |        |    213 |   35.0 |    4 |  256 | 67.84 |      | 60.79 | 26.25 | 2.16 |
 | hf.co/inclusionAI/Ring-flash-2.0-GGUF:Q4_K_M                                                     |          |   53.9 |        |     70 |    103 |    4 |  128 | 57.25 |      | 58.6 | 41.79 | 40.02 |
-| qwen3.5:35b-a3b-q4_K_M-think                                                                     |          |   53.3 |     61 |    203 |   35.0 |    4 |  256 | 68.4 |      | 39.13 | 33.71 | 7.39 |
+| qwen3.5:35b-a3b-q4_K_M-think                                                                     |          |   53.4 |     61 |    203 |   35.0 |    4 |  256 | 68.4 |      | 39.13 | 33.71 | 7.39 |
+| flint-1.1:40b-a2b-q4_K_M-think                                                                   |          |   53.2 |     62 |    177 |     40 |    4 |   32 | 54.06 | 60.75 | 61.35 | 49.36 |      |
 | gemma4:12b-it-qat-think                                                                          |     9.00 |   52.8 |     31 |    587 |   12.0 |    4 |  256 | 65.84 |      | 43.59 | 37.86 | 0.53 |
 | gemma4:26b-mxfp8-think                                                                           |          |   52.6 |        |    190 |   25.2 |    8 |  256 | 57.19 |      | 58.67 | 51.61 | 1.53 |
 | gpt-oss-20b-think                                                                                |          |   52.3 |        |    131 |   20.0 |   16 |  128 | 50.63 |      | 66.92 | 59.34 | 15.5 |
 | qwen3.5:35b-a3b-mxfp8-think                                                                      |          |   52.1 |        |    135 |   35.0 |    8 |  256 | 60.31 |      | 51.69 | 42.46 | 4.81 |
-| qwen3.6:27b-q8_0-think                                                                           |          |   49.5 |      7 |    167 |   27.0 |    8 |  256 | 52.58 |      | 56.67 | 45.94 | 13.94 |
+| hf.co/openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M-think                                               |          |   51.3 |    102 |    456 |   15.0 |    4 |      | 66.21 | 47.25 | 57.86 | 34.49 | 6.92 |
+| qwen3.6:27b-q8_0-think                                                                           |          |   49.6 |      7 |    167 |   27.0 |    8 |  256 | 52.58 |      | 56.67 | 45.94 | 13.94 |
 | qwen3.6:35b-a3b-coding-mxfp8-think                                                               |          |   49.0 |        |    127 |   35.0 |    8 |  256 | 54.97 |      | 50.45 | 44.75 | 5.96 |
 | qwen3.5:35b-a3b-coding-mxfp8-think                                                               |          |   48.6 |        |    126 |   35.0 |    8 |  256 | 55.85 |      | 50.17 | 39.47 | 2.45 |
 | qwen3.6:35b-a3b-mxfp8-think                                                                      |          |   48.5 |        |    126 |   35.0 |    8 |  256 | 55.47 |      | 52.89 | 33.7 | 8.15 |
@@ -405,14 +418,14 @@ Results are:
 | qwen3.5:35b-a3b-coding-nvfp4-think                                                               |          |   47.2 |        |    180 |     35 |    4 |  256 | 58.53 |      | 39.28 | 33.06 |  4.0 |
 | qwen3.6:27b-bf16-think                                                                           |          |   47.1 |        |     87 |   27.0 |   16 |  256 | 48.34 |      | 58.27 | 46.8 | 8.87 |
 | qwen3.6:35b-a3b-coding-nvfp4-think                                                               |          |   46.5 |        |    177 |   35.0 |    4 |  256 | 55.2 |      | 45.44 | 31.44 | 8.21 |
-| nemotron-cascade-2:30b-a3b-q4_K_M                                                                |          |   45.7 |        |    193 |   31.6 |    4 |  256 | 56.59 |      | 39.19 | 31.05 | 3.41 |
+| nemotron-cascade-2:30b-a3b-q4_K_M                                                                |          |   45.8 |        |    193 |   31.6 |    4 |  256 | 56.59 |      | 39.19 | 31.05 | 3.41 |
 | qwen3.5:35b-a3b-q8_0-think                                                                       |          |   45.5 |        |    118 |   35.0 |    8 |  256 | 48.73 |      | 55.77 | 37.59 | 6.96 |
 | qwen3:30b-a3b-thinking-2507-q4_K_M                                                               |          |   45.2 |        |    198 |   30.5 |    4 |  128 | 47.67 |      | 56.83 | 31.3 | 21.63 |
 | qwen3.6:35b-a3b-q8_0-think                                                                       |          |   44.6 |     53 |    116 |   35.0 |    8 |  256 | 48.59 |      | 48.94 | 39.76 | 10.26 |
 | nemotron-3-nano:30b-a3b-q4_K_M                                                                   |          |   44.2 |        |    187 |   31.6 |    4 | 1024 | 48.01 |      | 57.0 | 29.47 | 6.44 |
-| qwen3-next:80b-a3b-thinking-q4_K_M                                                               |          |   43.8 |        |     73 |   79.7 |    4 |  256 | 45.31 |      | 53.11 | 39.97 | 15.62 |
+| qwen3-next:80b-a3b-thinking-q4_K_M                                                               |          |   43.9 |        |     73 |   79.7 |    4 |  256 | 45.31 |      | 53.11 | 39.97 | 15.62 |
 | qwen3.5:35b-a3b-nvfp4-think                                                                      |          |   43.5 |        |    166 |     35 |    4 |  256 | 48.34 |      | 49.56 | 33.42 | 7.64 |
-| qwen3.5:27b-q4_K_M-think                                                                         |          |   42.6 |        |    210 |   27.0 |    4 |  256 | 45.09 |      | 55.69 | 32.6 | 6.21 |
+| qwen3.5:27b-q4_K_M-think                                                                         |          |   42.6 |        |    211 |   27.0 |    4 |  256 | 45.09 |      | 55.69 | 32.6 | 6.21 |
 | gemma4:26b-nvfp4-think                                                                           |          |   41.7 |     39 |    220 |   25.2 |    4 |  256 | 43.5 |      | 51.38 | 39.34 | 5.45 |
 | qwen3.5:27b-mxfp8-think                                                                          |          |   41.6 |        |    140 |   27.0 |    8 |  256 | 46.06 |      | 45.84 | 38.21 | 1.24 |
 | nemotron-3-super:120b-a12b-q4_K_M-think                                                          |          |   40.9 |        |     45 |    120 |    4 | 1000 | 46.35 |      | 46.37 | 28.73 | 5.15 |
@@ -421,10 +434,10 @@ Results are:
 | qwen3.5:27b-q8_0-think                                                                           |          |   37.0 |      5 |    125 |   27.0 |    8 |  256 | 40.4 |      | 40.97 | 35.03 | 2.66 |
 | hf.co/bartowski/nvidia_Nemotron-Cascade-8B-Thinking-GGUF:Q4_K_M                                  |     6.14 |   36.7 |        |    598 |   8.19 |    4 |  128 | 45.65 |      | 39.25 | 13.4 | 0.21 |
 | nex-n2.6-think                                                                                   |          |   36.5 |        |        |        |    8 |  256 | 93.61 | 19.76 |  0.0 |  0.0 |  0.0 |
-| hf.co/mradermacher/Ring-mini-2.0-GGUF:Q4_K_M                                                     |          |   35.8 |        |    299 |     16 |    4 |  128 | 37.07 |      | 46.09 | 31.0 | 7.93 |
+| hf.co/mradermacher/Ring-mini-2.0-GGUF:Q4_K_M                                                     |          |   35.9 |        |    299 |     16 |    4 |  128 | 37.07 |      | 46.09 | 31.0 | 7.93 |
 | hf.co/deepreinforce-ai/Ornith-1.0-35B-GGUF:Q4_K_M-think                                          |          |   34.8 |        |    133 |     35 |    4 |      | 40.17 |      | 36.88 | 23.56 | 7.43 |
 | hf.co/bartowski/nvidia_Nemotron-Cascade-14B-Thinking-GGUF:Q4_K_M                                 |          |   32.6 |        |    294 |   14.8 |    4 |      | 39.78 |      | 32.01 | 19.42 | 0.36 |
-| gemma4:e4b-it-q8_0-think                                                                         |          |   32.4 |     36 |    369 |    8.0 |    8 |  256 | 33.67 |      | 37.05 | 38.07 |  0.1 |
+| gemma4:e4b-it-q8_0-think                                                                         |          |   32.5 |     36 |    369 |    8.0 |    8 |  256 | 33.67 |      | 37.05 | 38.07 |  0.1 |
 | olmo-3.1:32b-think-q4_K_M                                                                        |          |   32.1 |        |    133 |   32.2 |    4 |   64 | 36.34 |      | 40.86 | 15.51 | 5.19 |
 | hf.co/bartowski/nvidia_Nemotron-Cascade-8B-GGUF:Q4_K_M                                           |     6.14 |   32.0 |        |    521 |   8.19 |    4 |  128 | 40.79 |      | 31.35 | 11.2 | 0.69 |
 | north-mini-code-1.0:q4_K_M-think                                                                 |          |   31.5 |        |    140 |   30.0 |    4 |  500 | 38.64 |      | 28.13 | 20.61 | 3.77 |
@@ -444,6 +457,7 @@ Results are:
 | gpt-oss:120b                                                                                     |          |   22.6 |        |     26 |  116.8 |    4 |  128 | 23.7 |      | 23.82 | 25.17 | 6.25 |
 | olmo-3:7b-think-q4_K_M                                                                           |          |   22.0 |        |    402 |    7.3 |    4 |   64 | 31.93 |      | 12.21 | 4.34 | 1.21 |
 | hf.co/mradermacher/Nanbeige4.1-3B-GGUF:Q4_K_M                                                    |     2.25 |   21.1 |        |    939 |      3 |    4 |      | 29.47 |      | 13.83 | 6.77 |  0.0 |
+| lfm3:1.7b-q4_K_M-think                                                                           |     1.27 |   20.7 |    113 |   1625 |    1.7 |    4 |  256 | 24.93 |      |      |      |      |
 | hf.co/bartowski/cerebras_GLM-4.5-Air-REAP-82B-A12B-GGUF:Q4_0                                     |          |   20.7 |        |     32 |   85.0 |    4 |      | 23.88 |      | 19.77 | 15.73 | 7.57 |
 | qwen3.5:9b-q4_K_M-think                                                                          |          |   20.6 |     19 |    305 |    9.0 |    4 |  256 | 25.67 |      | 19.64 | 10.59 | 0.26 |
 | hf.co/tiiuae/Falcon-H1R-7B-GGUF:Q4_K_M                                                           |          |   20.4 |        |    358 |   7.59 |    4 |      | 26.08 |      | 13.07 | 17.14 | 0.58 |
@@ -452,9 +466,9 @@ Results are:
 | gemma4:e4b-nvfp4-think                                                                           |          |   19.5 |     25 |    325 |    8.0 |    4 |  256 | 19.7 |      | 27.1 | 17.96 |  0.0 |
 | hf.co/AaryanK/MiniMax-M2.1-GGUF:Q2_K                                                             |          |   19.3 |        |      4 |  229.0 |    2 |  200 | 22.83 |      | 20.51 | 11.72 | 1.89 |
 | hf.co/mradermacher/apollo-astralis-4b-GGUF:Q4_K_M                                                |          |   19.2 |        |    637 |   4.02 |    4 |      | 24.22 |      | 19.35 | 6.47 | 1.69 |
-| gemma4:12b-mlx-think                                                                             |          |   18.6 |        |    206 |   12.0 |    4 |  256 | 22.41 |      |      |      |      |
+| gemma4:12b-mlx-think                                                                             |          |   18.6 |        |    207 |   12.0 |    4 |  256 | 22.41 |      |      |      |      |
 | hf.co/TeichAI/Qwen3-14B-Claude-4.5-Opus-High-Reasoning-Distill-GGUF:Q4_K_M                       |          |   17.8 |        |    169 |   14.0 |    4 |      | 22.09 |      | 20.54 | 4.02 | 0.47 |
-| gemma4:31b-coding-mtp-bf16-think                                                                 |          |   17.1 |        |     28 |   31.0 |   16 |      | 20.69 |      |      |      |      |
+| gemma4:31b-coding-mtp-bf16-think                                                                 |          |   17.2 |        |     28 |   31.0 |   16 |      | 20.69 |      |      |      |      |
 | gemma4:e2b-it-q8_0-think                                                                         |          |   17.1 |        |    336 |   4.63 |    8 |  256 | 18.76 |      | 19.68 | 15.36 | 0.03 |
 | qwen3:4b-thinking-2507-q4_K_M                                                                    |          |   16.9 |        |    562 |    4.0 |    4 |   32 | 20.88 |      | 16.63 | 7.49 | 2.45 |
 | qwen3-vl:8b-thinking-q4_K_M                                                                      |          |   16.2 |        |    246 |    8.8 |    4 |  256 | 17.68 |      | 17.45 | 14.18 | 5.49 |
@@ -464,31 +478,31 @@ Results are:
 | qwen3-vl:4b-thinking-q4_K_M                                                                      |          |   14.9 |        |    451 |    4.4 |    4 |  256 | 17.87 |      | 13.81 | 8.84 | 5.31 |
 | hf.co/t-tech/T-pro-it-2.1-GGUF:Q4_K_M                                                            |          |   14.5 |        |     59 |   32.8 |    4 |      | 17.56 |      | 14.77 | 7.87 | 1.95 |
 | hf.co/XHToken/Spark-X2.6-4B-GGUF:Q4_K_M-think                                                    |          |   14.4 |     19 |        |        |    4 |      | 24.55 | 7.04 | 15.04 | 10.11 |  0.0 |
-| qwen3.5:9b-nvfp4-think                                                                           |          |   13.9 |        |    207 |    9.0 |    4 |  256 | 12.42 |      | 26.32 | 9.44 | 0.98 |
+| qwen3.5:9b-nvfp4-think                                                                           |          |   14.0 |        |    207 |    9.0 |    4 |  256 | 12.42 |      | 26.32 | 9.44 | 0.98 |
 | gemma4:e2b-mxfp8-think                                                                           |          |   13.0 |        |    232 |    5.1 |    8 |  256 | 13.32 |      | 17.86 | 11.75 |  0.0 |
 | hf.co/mradermacher/Qwen3.5-35B-A3B-Claude-4.6-Opus-Reasoning-Distilled-i1-GGUF:Q4_K_M-think      |          |   12.9 |        |     48 |     36 |    4 |  256 | 14.22 |      | 13.16 | 13.15 | 1.23 |
 | hf.co/bartowski/AGI-0_Art-0-8B-GGUF:Q4_K_M                                                       |          |   12.2 |        |    198 |   8.19 |    4 |   40 | 13.08 |      | 15.02 | 9.78 | 1.65 |
 | hf.co/InternScience/Agents-A1-4B-Q4_K_M-GGUF:Q4_K_M-think                                        |          |   11.4 |     21 |    381 |      4 |    4 |  256 | 12.47 |      | 16.45 | 5.52 | 0.09 |
 | qwen3.5:4b-mxfp8-think                                                                           |          |   11.2 |        |    254 |      4 |    8 |  256 | 14.85 |      | 8.26 | 5.26 | 0.58 |
 | glm-4.7-flash:Q4_K_M                                                                             |          |   10.2 |        |     44 |     31 |    4 |  198 | 11.83 |      | 10.13 |  7.7 | 1.84 |
-| hf.co/bartowski/Sky-T1-32B-Preview-GGUF:Q4_K_M                                                   |          |   9.97 |        |     41 |   32.8 |    4 |   32 | 10.02 |      | 15.13 | 6.72 | 1.71 |
+| hf.co/bartowski/Sky-T1-32B-Preview-GGUF:Q4_K_M                                                   |          |   9.98 |        |     41 |   32.8 |    4 |   32 | 10.02 |      | 15.13 | 6.72 | 1.71 |
 | hf.co/mradermacher/Tess-4-9B-GGUF:Q4_K_M-think                                                   |          |   9.91 |        |    147 |    9.0 |    4 |      | 13.17 |      | 6.18 | 6.41 | 0.19 |
-| hf.co/mradermacher/DASD-4B-Thinking-GGUF:Q4_K_M                                                  |          |   9.53 |        |    318 |      4 |    4 |      | 10.73 |      | 9.72 | 9.18 | 0.12 |
+| hf.co/mradermacher/DASD-4B-Thinking-GGUF:Q4_K_M                                                  |          |   9.54 |        |    318 |      4 |    4 |      | 10.73 |      | 9.72 | 9.18 | 0.12 |
 | nemotron-3-nano:30b-a3b-q4_K_M-think                                                             |          |   9.30 |        |     41 |   30.0 |    4 |  256 | 11.05 |      | 10.86 | 4.23 | 0.16 |
 | hf.co/LiquidAI/LFM2.5-8B-A1B-GGUF:q4_K_M-think                                                   |          |   9.17 |        |    144 |   8.47 |    4 |    8 | 11.92 |      |  7.1 | 3.97 | 2.28 |
 | lfm2.5:8b-a1b-q4_K_M-think                                                                       |          |   9.03 |     41 |    151 |    8.0 |    4 |    8 | 13.19 |      | 3.18 | 3.71 | 1.26 |
 | qwen3.5:4b-q4_K_M-think                                                                          |          |   8.89 |     16 |    296 |      4 |    4 |  256 | 10.54 |      | 9.12 | 6.11 |  0.1 |
 | hf.co/mradermacher/SERA-8B-GGUF:Q4_K_M                                                           |          |   8.63 |        |    144 |      8 |    4 |      | 10.07 |      | 8.64 | 6.85 | 0.31 |
 | gemma4:e2b-it-q4_K_M-think                                                                       |          |   8.19 |     12 |    236 |   4.63 |    4 |  256 | 9.08 |      | 7.99 |  9.0 | 0.11 |
-| hf.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:q4_K_M-think                                  |          |   7.91 |        |    117 |      9 |    4 | 1024 | 10.13 |      | 8.62 | 1.24 |      |
+| hf.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:q4_K_M-think                                  |          |   7.92 |        |    117 |      9 |    4 | 1024 | 10.13 |      | 8.62 | 1.24 |      |
 | gemma4:e2b-nvfp4-think                                                                           |          |   7.83 |     28 |    205 |    5.1 |    4 |  256 | 10.85 |      | 4.73 | 3.41 | 0.02 |
 | hf.co/mradermacher/Kimi-VL-A3B-Thinking-2506-GGUF:Q4_K_M                                         |          |   7.83 |        |     65 |   16.0 |    4 |  128 | 9.27 |      | 6.38 | 7.86 | 0.12 |
 | hf.co/LiquidAI/LFM2.5-2.6B-GGUF:Q4_K_M-think                                                     |          |   7.67 |        |    170 |    6.0 |    4 |   32 | 11.48 |      | 4.15 | 0.26 |  0.0 |
-| ornith:9b-q4_K_M-think                                                                           |          |   7.24 |        |    107 |      9 |    4 |      | 7.91 |      | 11.94 | 1.18 | 0.17 |
+| ornith:9b-q4_K_M-think                                                                           |          |   7.25 |        |    107 |      9 |    4 |      | 7.91 |      | 11.94 | 1.18 | 0.17 |
 | hf.co/unsloth/Qwen3.5-9B-MTP-GGUF:UD-Q4_K_XL-think                                               |          |   7.02 |      6 |    104 |    9.0 |    4 |  256 | 8.88 |      | 6.37 | 3.55 | 0.18 |
-| hf.co/mradermacher/VibeThinker-1.5B-GGUF:Q4_K_M                                                  |     1.33 |   6.12 |        |    459 |   1.78 |    4 |      | 9.38 |      | 1.51 | 1.97 |  0.0 |
+| hf.co/mradermacher/VibeThinker-1.5B-GGUF:Q4_K_M                                                  |          |   6.12 |        |    459 |   1.78 |    4 |      | 9.38 |      | 1.51 | 1.97 |  0.0 |
 | nemotron-cascade-2:30b-a3b-q4_K_M-think                                                          |          |   6.06 |        |     27 |   30.0 |    4 |  256 | 7.28 |      | 6.33 | 3.53 | 0.15 |
-| hf.co/mradermacher/MiroThinker-v1.0-8B-GGUF:Q4_K_M                                               |          |   5.79 |        |     94 |   8.19 |    4 |      | 6.82 |      | 6.08 | 3.77 | 0.51 |
+| hf.co/mradermacher/MiroThinker-v1.0-8B-GGUF:Q4_K_M                                               |          |   5.80 |        |     94 |   8.19 |    4 |      | 6.82 |      | 6.08 | 3.77 | 0.51 |
 | hf.co/t-tech/T-lite-it-2.1-GGUF:Q4_K_M                                                           |          |   5.57 |        |     91 |   8.19 |    4 |      | 6.84 |      | 5.82 | 2.41 | 0.46 |
 | hf.co/unsloth/Qwen3.5-4B-MTP-GGUF:UD-Q4_K_XL-think                                               |          |   5.14 |      9 |    171 |    4.0 |    4 |  256 | 6.42 |      | 5.04 | 2.42 |  0.0 |
 | hf.co/mradermacher/MiroThinker-v1.0-72B-GGUF:Q4_K_M                                              |          |   4.33 |        |      8 |   72.7 |    4 |      |  5.1 |      | 3.57 | 4.42 | 0.01 |
@@ -499,7 +513,7 @@ Results are:
 | lfm2.5-thinking:1.2b-q4_K_M                                                                      |     0.90 |   1.45 |        |    162 |    1.2 |    4 |   32 | 1.83 |      | 1.74 | 0.09 | 0.14 |
 | hf.co/unsloth/SmolLM3-3B-GGUF:Q4_K_M                                                             |          |   1.25 |        |     54 |   3.08 |    4 |      | 1.65 |      | 1.16 | 0.31 |  0.0 |
 | openbmb/minicpm5:q8_0-think                                                                      |          |   1.09 |        |     99 |    1.0 |    8 |      | 1.71 |      | 0.36 | 0.01 |  0.0 |
-| hf.co/unsloth/SmolLM3-3B-128K-GGUF:UD-Q4_K_XL-think                                              |          |   0.89 |        |     40 |      3 |    4 |  128 | 1.08 |      |      |      |      |
+| hf.co/unsloth/SmolLM3-3B-128K-GGUF:UD-Q4_K_XL-think                                              |          |   0.90 |        |     40 |      3 |    4 |  128 | 1.08 |      |      |      |      |
 | hf.co/Luminia/MiniCPM5-1B-Agent-GGUF:Q8_0-think                                                  |          |   0.53 |        |     48 |    1.0 |    8 |      | 0.26 |      | 1.69 | 0.31 |  0.0 |
 | qwen3.5:0.8b-q8_0-think                                                                          |     0.60 |   0.42 |      2 |     70 |    0.8 |    4 |  256 | 0.53 |      | 0.17 | 0.52 |  0.0 |
 | hf.co/mradermacher/MiniCPM-V-4.6-GGUF:Q4_K_M-think                                               |          |   0.35 |        |        |        |    4 |      | 0.22 |      | 0.62 |  0.7 |  0.0 |

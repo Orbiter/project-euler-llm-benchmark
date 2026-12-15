@@ -18,6 +18,7 @@ import statistics
 import subprocess
 import sys
 import time
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -35,6 +36,7 @@ UNLOAD_POLL_INTERVAL_SECONDS = 0.25
 MAX_ERROR_RESPONSE_CHARS = 4_000
 OLLAMA_SERVER_LOG = Path.home() / ".ollama" / "logs" / "server.log"
 METAL_SAFE_NUM_BATCH = 16
+_VERBOSE = ContextVar("verbose", default=False)
 
 _ADJECTIVES = (
     "amber", "balanced", "coastal", "distributed", "efficient", "granular",
@@ -71,6 +73,30 @@ class PerformanceBenchmarkError(RuntimeError):
 
 class MissingMetalKernelError(PerformanceBenchmarkError):
     """The server log confirms the missing nine-expert Metal batch kernel."""
+
+
+def _detail(message: str) -> None:
+    if _VERBOSE.get():
+        print(message, flush=True)
+
+
+def _stage(message: str) -> None:
+    """Flush before a blocking call, then append its result on the same line."""
+    print(message, end="\n" if _VERBOSE.get() else " ", flush=True)
+
+
+def _error_text(exc: Exception) -> str:
+    if _VERBOSE.get():
+        return str(exc)
+    # A chained benchmark error can include multiple requests and response bodies.
+    while isinstance(exc.__cause__, PerformanceBenchmarkError):
+        exc = exc.__cause__
+    if isinstance(exc.__cause__, requests.HTTPError):
+        response = exc.__cause__.response
+        if response is not None:
+            return f"HTTP {response.status_code} · {' '.join(response.text.split())[:120]}"
+    message = " ".join(str(exc).split())
+    return message if len(message) <= 140 else message[:137] + "..."
 
 
 def _sysctl_value(name: str) -> str:
@@ -197,14 +223,13 @@ def unload_all_ollama_models(api_base: str) -> None:
     """Unload every active Ollama model and verify that RAM is clear."""
     installed_models = list_ollama_models(api_base)
     running_models = list_running_ollama_models(api_base)
-    print(
+    _detail(
         f"Pre-run cleanup: {len(installed_models)} installed, "
         f"{len(running_models)} active Ollama model(s).",
-        flush=True,
     )
 
     for model in running_models:
-        print(f"Unloading active model {model}...", flush=True)
+        _detail(f"Unloading active model {model}...")
         url = f"{api_base}/api/generate"
         try:
             response = requests.post(
@@ -232,7 +257,7 @@ def unload_all_ollama_models(api_base: str) -> None:
                 + ", ".join(remaining_models)
             )
         time.sleep(UNLOAD_POLL_INTERVAL_SECONDS)
-    print("Pre-run cleanup complete: no Ollama model is active.", flush=True)
+    _detail("Pre-run cleanup complete: no Ollama model is active.")
 
 
 def build_long_prompt(run_number: int, record_count: int) -> str:
@@ -278,24 +303,24 @@ def _post_json(
     payload: dict[str, Any],
 ) -> dict[str, Any]:
     """Log request settings and response diagnostics without dumping long prompts."""
-    settings = {key: value for key, value in payload.items() if key != "messages"}
-    settings["messages"] = [
-        {"role": message["role"], "content_chars": len(message["content"])}
-        for message in payload.get("messages", [])
-    ]
-    print(f"API request: POST {url}", flush=True)
-    print(f"  Parameters: {json.dumps(settings, sort_keys=True)}", flush=True)
-    print(f"  Timeout: {REQUEST_TIMEOUT_SECONDS}s", flush=True)
+    if _VERBOSE.get():
+        settings = {key: value for key, value in payload.items() if key != "messages"}
+        settings["messages"] = [
+            {"role": message["role"], "content_chars": len(message["content"])}
+            for message in payload.get("messages", [])
+        ]
+        _detail(f"API request: POST {url}")
+        _detail(f"  Parameters: {json.dumps(settings, sort_keys=True)}")
+        _detail(f"  Timeout: {REQUEST_TIMEOUT_SECONDS}s")
     started = time.monotonic()
     response = None
 
     try:
         response = session.post(url, json=payload, timeout=REQUEST_TIMEOUT_SECONDS)
-        print(
+        _detail(
             f"API response: POST {url}: HTTP {response.status_code} "
             f"after {time.monotonic() - started:.2f}s "
             f"(Content-Type: {response.headers.get('Content-Type', 'unknown')})",
-            flush=True,
         )
         response.raise_for_status()
         data = response.json()
@@ -318,8 +343,11 @@ def _post_json(
             detail += f"; HTTP {response.status_code}; Response: {excerpt!r}"
         else:
             detail += "; no HTTP response received"
-        print(f"API error: {detail}", flush=True)
+        _detail(f"API error: {detail}")
         raise PerformanceBenchmarkError(detail) from exc
+
+    if not _VERBOSE.get():
+        return data
 
     metrics = {
         key: data[key]
@@ -330,9 +358,9 @@ def _post_json(
         )
         if key in data
     }
-    print(f"  Response keys: {', '.join(sorted(data))}", flush=True)
+    _detail(f"  Response keys: {', '.join(sorted(data))}")
     if metrics:
-        print(f"  Metrics (durations in ns): {json.dumps(metrics, sort_keys=True)}", flush=True)
+        _detail(f"  Metrics (durations in ns): {json.dumps(metrics, sort_keys=True)}")
     return data
 
 
@@ -461,30 +489,17 @@ def measure_performance(
 ) -> tuple[int, int]:
     """Warm the model, measure several runs, and return rounded medians."""
     with requests.Session() as session:
-        print(
-            f"OpenAI-compatible preflight for {model} "
-            "(server-default context size; excluded from measurements)...",
-            flush=True,
-        )
+        _stage("  API-Test ...")
         openai_error = None
         try:
             _post_openai_chat(session, api_base, model)
         except PerformanceBenchmarkError as exc:
             openai_error = exc
-            print(f"OpenAI-compatible preflight failed: {exc}", flush=True)
-            print(
-                "Checking native warm-up before continuing with native timing measurements.",
-                flush=True,
-            )
+            print(f"Warnung: {_error_text(exc)}", flush=True)
+            print("  Weiter mit der nativen Ollama-API.", flush=True)
         else:
-            print("OpenAI-compatible preflight succeeded.", flush=True)
+            print("OK", end="\n" if _VERBOSE.get() else " |", flush=True)
 
-        print(
-            "Using native Ollama /api/chat for warm-up and measurements: "
-            "prompt_eval_duration and eval_duration are required; "
-            "/v1/chat/completions does not provide these timing fields.",
-            flush=True,
-        )
         try:
             try:
                 return _measure_native_performance(
@@ -494,12 +509,11 @@ def measure_performance(
             except MissingMetalKernelError as exc:
                 if num_batch is not None and num_batch < 32:
                     raise
-                print(f"Confirmed Metal kernel failure: {exc}", flush=True)
+                _detail(f"Confirmed Metal kernel failure: {exc}")
                 print(
-                    f"Retrying the complete native benchmark with num_batch={METAL_SAFE_NUM_BATCH} "
-                    "to avoid the missing nine-expert Metal kernel. "
-                    "Prompt throughput will reflect this smaller batch size. "
-                    "Discarding measurements from the failed attempt.",
+                    "Fehlender Metal-Kernel. Messungen aus Versuch 1 verworfen.\n"
+                    f"  Neustart mit num_batch={METAL_SAFE_NUM_BATCH}. "
+                    "Die kleinere Batchgröße beeinflusst den Prompt-Durchsatz.",
                     flush=True,
                 )
                 try:
@@ -538,11 +552,9 @@ def _measure_native_performance(
 ) -> tuple[int, int]:
     output_rates: list[float] = []
     prompt_rates: list[float] = []
-    batch_label = "server default" if num_batch is None else str(num_batch)
-    print(
-        f"Warming up {model} with num_ctx={num_ctx}, think=false, num_batch={batch_label}...",
-        flush=True,
-    )
+    attempt = 2 if prompt_run_offset else 1
+    batch_label = f" (num_batch={num_batch})" if num_batch is not None else ""
+    _stage(f"  Versuch {attempt} · Warm-up{batch_label} ...")
     try:
         _post_chat(
             session, api_base, model, "Reply with the single word ready.",
@@ -551,8 +563,10 @@ def _measure_native_performance(
     except PerformanceBenchmarkError as exc:
         raise type(exc)(f"native Ollama warm-up failed: {exc}") from exc
 
+    print("OK", flush=True)
     for run_number in range(1, runs + 1):
-        print(f"Measuring run {run_number}/{runs} (num_batch={batch_label})...", flush=True)
+        _stage(f"  Messung {run_number}/{runs} ...")
+        started = time.monotonic()
         prompt_number = run_number + prompt_run_offset
         prompt = build_long_prompt(prompt_number, prompt_records)
         try:
@@ -582,9 +596,8 @@ def _measure_native_performance(
         output_rates.append(output_rate)
         prompt_rates.append(prompt_rate)
         print(
-            f"Run {run_number}/{runs}: output={output_rate:.2f} tokens/s, "
-            f"prompt={prompt_rate:.2f} tokens/s "
-            f"({prompt_count} prompt tokens; num_batch={batch_label})",
+            f"Output {output_rate:8.2f} tok/s | Prompt {prompt_rate:9.2f} tok/s"
+            f" | {time.monotonic() - started:.1f} s",
             flush=True,
         )
 
@@ -623,13 +636,24 @@ def has_performance_values(entry: Any) -> bool:
 
 
 def benchmark_store_names(benchmark: dict[str, Any], model: str) -> list[str]:
-    """Map one Ollama model to its existing think/no-think benchmark entries."""
-    variant_names = [
+    """Use every existing entry for the model, defaulting to its base name."""
+    names = [
         name
-        for name in (f"{model}-think", f"{model}-no_think")
+        for name in (model, f"{model}-think", f"{model}-no_think")
         if name in benchmark
     ]
-    return variant_names or [model]
+    return names or [model]
+
+
+def has_consistent_performance(benchmark: dict[str, Any], store_names: list[str]) -> bool:
+    """Skip a model only when every entry has the same valid rates."""
+    rates = set()
+    for name in store_names:
+        entry = benchmark.get(name)
+        if not has_performance_values(entry):
+            return False
+        rates.add((entry["_output_tokens_per_second"], entry["_prompt_tokens_per_second"]))
+    return len(rates) == 1
 
 
 def update_benchmark_entries(
@@ -693,11 +717,15 @@ def build_parser() -> argparse.ArgumentParser:
     selection.add_argument(
         "--all",
         action="store_true",
-        help="benchmark all local Ollama models without stored performance values",
+        help="benchmark local Ollama models with missing, invalid or inconsistent rates",
+    )
+    parser.add_argument(
+        "-v", "--verbose", action="store_true",
+        help="show model selection, API requests, timing details and full errors",
     )
     parser.add_argument(
         "--store-name",
-        help="benchmark.json entry name (default: the Ollama model name)",
+        help="write only this entry (default: all matching benchmark.json entries)",
     )
     parser.add_argument(
         "--api-base",
@@ -753,7 +781,9 @@ def measure_and_store(
     num_batch: int | None = None,
 ) -> tuple[int, int]:
     """Benchmark one model and immediately persist its two rates."""
+    _stage("  Ollama vorbereiten ...")
     unload_all_ollama_models(api_base)
+    print("OK", flush=True)
     output_rate, prompt_rate = measure_performance(
         api_base,
         model,
@@ -769,18 +799,35 @@ def measure_and_store(
         output_rate,
         prompt_rate,
     )
-    print(
-        f"Stored {', '.join(store_names)}: "
-        f"_output_tokens_per_second={output_rate}, "
-        f"_prompt_tokens_per_second={prompt_rate}",
-        flush=True,
-    )
+    _detail(f"Stored in {benchmark_path}: {', '.join(store_names)}")
     return output_rate, prompt_rate
+
+
+def _print_summary(
+    results: dict[str, tuple[int, int] | None], skipped: int, elapsed: float,
+) -> None:
+    failures = sum(rates is None for rates in results.values())
+    print(
+        f"\nErgebnisse nach {elapsed:.1f} s  |  {len(results) - failures} gespeichert"
+        f"  |  {failures} fehlgeschlagen  |  {skipped} übersprungen"
+    )
+    if len(results) > 1:
+        print("\nMedian in tok/s")
+        print("     Output     Prompt  Modell")
+        for model, rates in results.items():
+            if rates is None:
+                print(f"     FEHLER          -  {model}")
+            else:
+                print(f"{rates[0]:11d}{rates[1]:11d}  {model}")
+    if failures and not _VERBOSE.get():
+        print("Für ausführliche Fehlerdetails --verbose verwenden.")
+    sys.stdout.flush()
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    token = _VERBOSE.set(args.verbose)
 
     try:
         # This must remain before API validation, session creation, or warm-up.
@@ -803,93 +850,75 @@ def main(argv: list[str] | None = None) -> int:
 
         api_base = validate_local_api_base(args.api_base)
         benchmark_path = args.benchmark.resolve()
-        print(f"Hardware verified: {model_id}, {cpu_brand}", flush=True)
-
+        _detail(f"Hardware verified: {model_id}, {cpu_brand}")
+        started = time.monotonic()
+        targets = {}
+        skipped = 0
         if args.all:
             models = list_ollama_models(api_base)
             benchmark = load_benchmark(benchmark_path)
-            model_targets = {
-                model: benchmark_store_names(benchmark, model)
-                for model in models
-            }
-            pending_models = [
-                model
-                for model, store_names in model_targets.items()
-                if not all(
-                    has_performance_values(benchmark.get(store_name))
-                    for store_name in store_names
-                )
-            ]
-            pending_set = set(pending_models)
-
-            print(f"Ollama models ({len(models)}):", flush=True)
             for model in models:
-                target_text = ", ".join(model_targets[model])
-                status = (
-                    f"benchmark -> {target_text}"
-                    if model in pending_set
-                    else f"skip (already stored in {target_text})"
-                )
-                print(f"  {model}: {status}", flush=True)
-
-            if not pending_models:
-                print("All Ollama models already have performance values.", flush=True)
+                names = benchmark_store_names(benchmark, model)
+                if has_consistent_performance(benchmark, names):
+                    skipped += 1
+                    _detail(f"Skip {model}: {', '.join(names)}")
+                else:
+                    targets[model] = names
+                    _detail(f"Benchmark {model}: {', '.join(names)}")
+            print(
+                f"Installiert: {len(models)}  |  {skipped} übersprungen"
+                f"  |  {len(targets)} zu messen",
+                flush=True,
+            )
+            if not targets:
                 return 0
-
-            failures: list[tuple[str, str]] = []
-            for position, model in enumerate(pending_models, start=1):
-                print(
-                    f"\nModel {position}/{len(pending_models)}: {model}",
-                    flush=True,
-                )
-                try:
-                    measure_and_store(
-                        api_base=api_base,
-                        model=model,
-                        store_names=model_targets[model],
-                        benchmark_path=benchmark_path,
-                        runs=args.runs,
-                        prompt_records=args.prompt_records,
-                        num_ctx=args.num_ctx,
-                        num_predict=args.num_predict,
-                        num_batch=args.num_batch,
-                    )
-                except PerformanceBenchmarkError as exc:
-                    failures.append((model, str(exc)))
-                    print(f"Skipping failed model {model}: {exc}", file=sys.stderr)
-
-            if failures:
-                print(
-                    f"performance.py: {len(failures)} of {len(pending_models)} "
-                    "model benchmarks failed:",
-                    file=sys.stderr,
-                )
-                for model, message in failures:
-                    print(f"  {model}: {message}", file=sys.stderr)
-                return 1
-            return 0
-
-        if args.store_name:
-            store_names = [args.store_name]
+        elif args.store_name:
+            targets[args.model] = [args.store_name]
         else:
-            benchmark = load_benchmark(benchmark_path)
-            store_names = benchmark_store_names(benchmark, args.model)
-        measure_and_store(
-            api_base=api_base,
-            model=args.model,
-            store_names=store_names,
-            benchmark_path=benchmark_path,
-            runs=args.runs,
-            prompt_records=args.prompt_records,
-            num_ctx=args.num_ctx,
-            num_predict=args.num_predict,
-            num_batch=args.num_batch,
-        )
-    except PerformanceBenchmarkError as exc:
-        print(f"performance.py: error: {exc}", file=sys.stderr)
-        return 1
+            targets[args.model] = benchmark_store_names(load_benchmark(benchmark_path), args.model)
 
-    return 0
+        print(f"Messungen je Modell: {args.runs} · API-Test und Warm-up zählen nicht mit.", flush=True)
+        results = {}
+        failures = 0
+        for position, (model, store_names) in enumerate(targets.items(), start=1):
+            print(
+                f"\n[{position}/{len(targets)}] {model}  |  "
+                f"{len(results) - failures} gespeichert  |  {failures} fehlgeschlagen",
+                flush=True,
+            )
+            try:
+                rates = measure_and_store(
+                    api_base=api_base,
+                    model=model,
+                    store_names=store_names,
+                    benchmark_path=benchmark_path,
+                    runs=args.runs,
+                    prompt_records=args.prompt_records,
+                    num_ctx=args.num_ctx,
+                    num_predict=args.num_predict,
+                    num_batch=args.num_batch,
+                )
+            except PerformanceBenchmarkError as exc:
+                failures += 1
+                results[model] = None
+                print("FEHLER", flush=True)
+                print(f"  {model}: {_error_text(exc)}", file=sys.stderr, flush=True)
+                continue
+
+            results[model] = rates
+            print(
+                f"  Median          Output {rates[0]:8d} tok/s | Prompt {rates[1]:9d} tok/s"
+                " | gespeichert",
+                flush=True,
+            )
+
+        _print_summary(results, skipped, time.monotonic() - started)
+        return 1 if failures else 0
+    except PerformanceBenchmarkError as exc:
+        print(f"performance.py: error: {_error_text(exc)}", file=sys.stderr)
+        return 1
+    finally:
+        _VERBOSE.reset(token)
 
 
 if __name__ == "__main__":
